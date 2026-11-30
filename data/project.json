@@ -1,0 +1,14 @@
+{
+  "id": "demo", "revision": 0,
+  "members": {
+    "A": {"role": "manager", "skills": ["analysis"], "availability": {"3": 10, "5": 16}},
+    "B": {"role": "member", "skills": ["analysis"], "availability": {"3": 10, "5": 16}},
+    "C": {"role": "member", "skills": ["writing"], "availability": {"3": 10, "5": 16}}
+  },
+  "tasks": [
+    {"id":"T1","owner":"A","hours":5,"due":3,"forecast":4,"skill":"analysis","depends":[],"description":"ניתוח נתוני הדוגמה"},
+    {"id":"T2","owner":"A","hours":10,"due":3,"forecast":3,"skill":"analysis","depends":[],"description":"בדיקת הנתונים"},
+    {"id":"T3","owner":"B","hours":4,"due":3,"forecast":3,"skill":"analysis","depends":[],"description":"הכנת טבלה"},
+    {"id":"T4","owner":"C","hours":2,"due":5,"forecast":5,"skill":"writing","depends":["T1"],"description":"סיכום"}
+  ]
+}

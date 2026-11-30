@@ -1,0 +1,16 @@
+[
+  {
+    "context": "full",
+    "characters": 126,
+    "status": "awaiting_approval",
+    "correct": true,
+    "lost": ""
+  },
+  {
+    "context": "compact",
+    "characters": 47,
+    "status": "awaiting_approval",
+    "correct": true,
+    "lost": "original wording and Monday meeting note"
+  }
+]

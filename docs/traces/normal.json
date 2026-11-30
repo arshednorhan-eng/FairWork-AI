@@ -1,0 +1,212 @@
+{
+  "model": "MockModel",
+  "result": {
+    "status": "awaiting_approval",
+    "proposal": {
+      "proposal_id": "ca978b5fbdf74d5688e9efb158191e8a",
+      "project": "demo",
+      "task_id": "T1",
+      "from": "A",
+      "to": "B",
+      "revision": 0,
+      "before_max": 1.5,
+      "after_max": 1.0
+    },
+    "reason": "העברת T1 מ־A ל־B. עומס מרבי לפני: 1.5; אחרי: 1.0. נדרש אישור מנהל/ת."
+  },
+  "save": {
+    "ok": true,
+    "data": {
+      "task_id": "T1",
+      "owner": "B",
+      "revision": 1
+    }
+  },
+  "events": [
+    {
+      "tool": "getTasks",
+      "attempt": 1,
+      "input": {
+        "project": "demo"
+      },
+      "observation": {
+        "ok": true,
+        "data": {
+          "tasks": [
+            {
+              "id": "T1",
+              "owner": "A",
+              "hours": 5,
+              "due": 3,
+              "forecast": 4,
+              "skill": "analysis",
+              "depends": [],
+              "description": "ניתוח נתוני הדוגמה"
+            },
+            {
+              "id": "T2",
+              "owner": "A",
+              "hours": 10,
+              "due": 3,
+              "forecast": 3,
+              "skill": "analysis",
+              "depends": [],
+              "description": "בדיקת הנתונים"
+            },
+            {
+              "id": "T3",
+              "owner": "B",
+              "hours": 4,
+              "due": 3,
+              "forecast": 3,
+              "skill": "analysis",
+              "depends": [],
+              "description": "הכנת טבלה"
+            },
+            {
+              "id": "T4",
+              "owner": "C",
+              "hours": 2,
+              "due": 5,
+              "forecast": 5,
+              "skill": "writing",
+              "depends": [
+                "T1"
+              ],
+              "description": "סיכום"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "checkAvailability",
+      "attempt": 1,
+      "input": {
+        "project": "demo",
+        "due": 3
+      },
+      "observation": {
+        "ok": true,
+        "data": {
+          "members": {
+            "A": {
+              "skills": [
+                "analysis"
+              ],
+              "hours": 10
+            },
+            "B": {
+              "skills": [
+                "analysis"
+              ],
+              "hours": 10
+            },
+            "C": {
+              "skills": [
+                "writing"
+              ],
+              "hours": 10
+            }
+          },
+          "missing": []
+        }
+      }
+    },
+    {
+      "tool": "analyzeWorkload",
+      "attempt": 1,
+      "input": {
+        "project": "demo",
+        "due": 3
+      },
+      "observation": {
+        "ok": true,
+        "data": {
+          "loads": {
+            "A": {
+              "remaining": 15,
+              "available": 10,
+              "ratio": 1.5,
+              "status": "known"
+            },
+            "B": {
+              "remaining": 4,
+              "available": 10,
+              "ratio": 0.4,
+              "status": "known"
+            },
+            "C": {
+              "remaining": 0,
+              "available": 10,
+              "ratio": 0.0,
+              "status": "known"
+            }
+          },
+          "delayed": [
+            "T1"
+          ],
+          "at_risk": [
+            "T4"
+          ]
+        }
+      }
+    },
+    {
+      "tool": "suggestReallocation",
+      "attempt": 1,
+      "input": {
+        "project": "demo",
+        "task_id": "T1"
+      },
+      "observation": {
+        "ok": true,
+        "data": {
+          "alternatives": [
+            {
+              "proposal_id": "ca978b5fbdf74d5688e9efb158191e8a",
+              "project": "demo",
+              "task_id": "T1",
+              "from": "A",
+              "to": "B",
+              "revision": 0,
+              "before_max": 1.5,
+              "after_max": 1.0
+            }
+          ],
+          "best": [
+            {
+              "proposal_id": "ca978b5fbdf74d5688e9efb158191e8a",
+              "project": "demo",
+              "task_id": "T1",
+              "from": "A",
+              "to": "B",
+              "revision": 0,
+              "before_max": 1.5,
+              "after_max": 1.0
+            }
+          ],
+          "excluded": {
+            "C": "skill"
+          }
+        }
+      }
+    },
+    {
+      "tool": "saveApprovedPlan",
+      "attempt": 1,
+      "input": {
+        "project": "demo",
+        "proposal_id": "ca978b5fbdf74d5688e9efb158191e8a"
+      },
+      "observation": {
+        "ok": true,
+        "data": {
+          "task_id": "T1",
+          "owner": "B",
+          "revision": 1
+        }
+      }
+    }
+  ]
+}
