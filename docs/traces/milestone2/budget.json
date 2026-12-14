@@ -1,0 +1,282 @@
+{
+  "scenario": "budget",
+  "model": "MockModel",
+  "thread_id": "budget",
+  "trace": [
+    {
+      "thread_id": "budget",
+      "node": "begin",
+      "update": {
+        "action": "getTasks",
+        "attempt": 1,
+        "route": "gate"
+      }
+    },
+    {
+      "thread_id": "budget",
+      "node": "gate",
+      "update": {
+        "route": "execute_tool"
+      }
+    },
+    {
+      "thread_id": "budget",
+      "node": "execute_tool",
+      "update": {
+        "observation": {
+          "ok": true,
+          "data": {
+            "tasks": [
+              {
+                "id": "T1",
+                "owner": "A",
+                "hours": 5,
+                "due": 3,
+                "forecast": 4,
+                "skill": "analysis",
+                "depends": [],
+                "description": "ניתוח נתוני הדוגמה"
+              },
+              {
+                "id": "T2",
+                "owner": "A",
+                "hours": 10,
+                "due": 3,
+                "forecast": 3,
+                "skill": "analysis",
+                "depends": [],
+                "description": "בדיקת הנתונים"
+              },
+              {
+                "id": "T3",
+                "owner": "B",
+                "hours": 4,
+                "due": 3,
+                "forecast": 3,
+                "skill": "analysis",
+                "depends": [],
+                "description": "הכנת טבלה"
+              },
+              {
+                "id": "T4",
+                "owner": "C",
+                "hours": 2,
+                "due": 5,
+                "forecast": 5,
+                "skill": "writing",
+                "depends": [
+                  "T1"
+                ],
+                "description": "סיכום"
+              }
+            ]
+          }
+        },
+        "missing_slots": {},
+        "steps": 1,
+        "events": [
+          {
+            "event": "tool",
+            "tool": "getTasks",
+            "attempt": 1,
+            "input": {
+              "project": "demo"
+            },
+            "observation": {
+              "ok": true,
+              "data": {
+                "tasks": [
+                  {
+                    "id": "T1",
+                    "owner": "A",
+                    "hours": 5,
+                    "due": 3,
+                    "forecast": 4,
+                    "skill": "analysis",
+                    "depends": [],
+                    "description": "ניתוח נתוני הדוגמה"
+                  },
+                  {
+                    "id": "T2",
+                    "owner": "A",
+                    "hours": 10,
+                    "due": 3,
+                    "forecast": 3,
+                    "skill": "analysis",
+                    "depends": [],
+                    "description": "בדיקת הנתונים"
+                  },
+                  {
+                    "id": "T3",
+                    "owner": "B",
+                    "hours": 4,
+                    "due": 3,
+                    "forecast": 3,
+                    "skill": "analysis",
+                    "depends": [],
+                    "description": "הכנת טבלה"
+                  },
+                  {
+                    "id": "T4",
+                    "owner": "C",
+                    "hours": 2,
+                    "due": 5,
+                    "forecast": 5,
+                    "skill": "writing",
+                    "depends": [
+                      "T1"
+                    ],
+                    "description": "סיכום"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "thread_id": "budget",
+      "node": "observe",
+      "update": {
+        "route": "interpret"
+      }
+    },
+    {
+      "thread_id": "budget",
+      "node": "interpret",
+      "update": {
+        "action": "checkAvailability",
+        "attempt": 1,
+        "route": "gate",
+        "task_id": "T1",
+        "due": 3,
+        "events": [
+          {
+            "event": "task_selected",
+            "task_id": "T1"
+          }
+        ]
+      }
+    },
+    {
+      "thread_id": "budget",
+      "node": "gate",
+      "update": {
+        "route": "execute_tool"
+      }
+    },
+    {
+      "thread_id": "budget",
+      "node": "execute_tool",
+      "update": {
+        "observation": {
+          "ok": true,
+          "data": {
+            "members": {
+              "A": {
+                "skills": [
+                  "analysis"
+                ],
+                "hours": 10
+              },
+              "B": {
+                "skills": [
+                  "analysis"
+                ],
+                "hours": 10
+              },
+              "C": {
+                "skills": [
+                  "writing"
+                ],
+                "hours": 10
+              }
+            },
+            "missing": []
+          }
+        },
+        "missing_slots": {},
+        "steps": 2,
+        "events": [
+          {
+            "event": "tool",
+            "tool": "checkAvailability",
+            "attempt": 1,
+            "input": {
+              "project": "demo",
+              "due": 3
+            },
+            "observation": {
+              "ok": true,
+              "data": {
+                "members": {
+                  "A": {
+                    "skills": [
+                      "analysis"
+                    ],
+                    "hours": 10
+                  },
+                  "B": {
+                    "skills": [
+                      "analysis"
+                    ],
+                    "hours": 10
+                  },
+                  "C": {
+                    "skills": [
+                      "writing"
+                    ],
+                    "hours": 10
+                  }
+                },
+                "missing": []
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "thread_id": "budget",
+      "node": "observe",
+      "update": {
+        "action": "analyzeWorkload",
+        "attempt": 1,
+        "route": "gate"
+      }
+    },
+    {
+      "thread_id": "budget",
+      "node": "gate",
+      "update": {
+        "status": "step_limit",
+        "result": {
+          "steps": 2,
+          "next_tool": "analyzeWorkload"
+        },
+        "route": "finish"
+      }
+    },
+    {
+      "thread_id": "budget",
+      "node": "finish",
+      "update": {
+        "approval": null,
+        "events": [
+          {
+            "event": "finished",
+            "status": "step_limit"
+          }
+        ]
+      }
+    }
+  ],
+  "isolation": null,
+  "status": "step_limit",
+  "steps": 2,
+  "result": {
+    "steps": 2,
+    "next_tool": "analyzeWorkload"
+  }
+}

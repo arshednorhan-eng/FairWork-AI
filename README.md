@@ -1,40 +1,26 @@
-# FairWork AI — אבן דרך 1
+# FairWork AI — אבן דרך 2
 
 יסמין ג'רושי ונוריהאן ארשיד
 
-הסוכן בודק דיווח על עיכוב במשימה קיימת, מציע למי להעביר אותה ומחכה לאישור מנהל/ת להצעה המסוימת. נתוני ההדגמה סינתטיים.
+FairWork AI מטפל בדיווח על עיכוב במשימה קיימת. הגרף בודק עומס, זמינות ותלויות, מציע העברה ושומר אותה לאחר אישור מנהל להצעה המסוימת. נתוני ההדגמה סינתטיים.
+
+[Open in Colab](https://colab.research.google.com/github/arshednorhan-eng/FairWork-AI/blob/main/fairwork_milestone1.ipynb)
+
+המחברת משכפלת את המאגר, מתקינה את התלויות, מריצה את הבדיקות ומציגה את ארבעת העקבות. ברירת המחדל היא מודל מדומה. להפעלת Gemini בהדגמה אפשר להגדיר `GEMINI_API_KEY` ב־Colab Secrets (או במשתנה סביבה בהרצה מקומית), ובמידת הצורך `GEMINI_MODEL`. הבדיקות משתמשות במודל מדומה.
 
 ## הרצה מקומית
 
-מתוך שורש המאגר, עם Python 3.11 ומעלה:
+מתוך שורש המאגר עם Python 3.11 ומעלה:
 
 ```bash
 python -m pip install -r requirements.txt
-pytest
-python -m src.demo
+python -m pytest
+python -m src.graph_demo
 ```
 
-לשחזור קבצי העקבות ב־`docs/traces`:
+ליצירת עקבות JSON מחדש בתיקיית `docs/traces/milestone2` מריצים `python -m src.graph_demo --write-traces` ללא מפתח. מזהי ההצעות נוצרים מחדש בכל הרצה. ההדגמה עובדת על עותקים זמניים של הפרויקט.
 
-```bash
-python -m src.demo --write-traces
-```
-
-ההדגמה עובדת על עותק זמני של נתוני המקור. בריצה התקינה, היום הוא 0, מועד T1 הוא יום 3 והיא צפויה להסתיים ביום 4. הקוד מציע T1 מ־A ל־B. מנהל/ת מדומה מאשר/ת במפורש והגרסה של הקובץ עולה מ־0 ל־1. בריצה השנייה קריאת זמינות נכשלת פעם אחת באופן יזום ומצליחה בניסיון החוזר. מזהי ההצעות משתנים בין הרצות.
-
-## Google Colab
-
-[Open in Colab — fairwork_milestone1.ipynb](https://colab.research.google.com/github/arshednorhan-eng/FairWork-AI/blob/main/fairwork_milestone1.ipynb)
-
-המחברת משכפלת את המאגר הציבורי ללא אימות. אפשר לציין מזהה commit בתא הראשון לצורך שחזור גרסה מסוימת.
-
-מחברות שיעורים 2–3 משתמשות ב־Gemini וב־google-genai ומתקינות את הספרייה ללא מספר גרסה. בחרנו גרסה מדויקת שנבדקה בהתקנה נקייה. ברירת המחדל היא מודל מדומה. להפעלת המודל האמיתי בהדגמה, הגדירו GEMINI_API_KEY ב־Colab Secrets או במשתנה סביבה. אפשר להגדיר GEMINI_MODEL כדי לבחור מודל תואם JSON. הבדיקות תמיד משתמשות במודל מדומה.
-
-## מבנה
-
-- `src/tools.py` — חוזים, אימות, חישובים, הצעות ושמירה.
-- `src/state.py` — מצב שיחה והקשר למודל.
-- `src/agent.py` — פירוש דיווח, לולאת כלים ושלב אישור.
-- `src/demo.py` — הדגמה והשוואת הקשרים.
-- `tests/` — בדיקות אוטומטיות ללא שירות חיצוני.
-- `docs/milestone1.md` — תיעוד. `docs/test_cases.md` — הקלט והפלט של התרחישים. `docs/ai_usage.md` — נספח AI.
+- [תיעוד הגרף](docs/milestone2.md)
+- [דוח התקדמות](docs/progress_milestone2.md)
+- [נספח שימוש ב־AI](docs/ai_usage_milestone2.md)
+- [עקבות ההרצה](docs/traces/milestone2)

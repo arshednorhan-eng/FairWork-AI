@@ -1,0 +1,1048 @@
+{
+  "scenario": "missing",
+  "model": "MockModel",
+  "thread_id": "missing",
+  "trace": [
+    {
+      "thread_id": "missing",
+      "node": "begin",
+      "update": {
+        "action": "getTasks",
+        "attempt": 1,
+        "route": "gate"
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "gate",
+      "update": {
+        "route": "execute_tool"
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "execute_tool",
+      "update": {
+        "observation": {
+          "ok": true,
+          "data": {
+            "tasks": [
+              {
+                "id": "T1",
+                "owner": "A",
+                "hours": 5,
+                "due": 3,
+                "forecast": 4,
+                "skill": "analysis",
+                "depends": [],
+                "description": "ניתוח נתוני הדוגמה"
+              },
+              {
+                "id": "T2",
+                "owner": "A",
+                "hours": 10,
+                "due": 3,
+                "forecast": 3,
+                "skill": "analysis",
+                "depends": [],
+                "description": "בדיקת הנתונים"
+              },
+              {
+                "id": "T3",
+                "owner": "B",
+                "hours": 4,
+                "due": 3,
+                "forecast": 3,
+                "skill": "analysis",
+                "depends": [],
+                "description": "הכנת טבלה"
+              },
+              {
+                "id": "T4",
+                "owner": "C",
+                "hours": 2,
+                "due": 5,
+                "forecast": 5,
+                "skill": "writing",
+                "depends": [
+                  "T1"
+                ],
+                "description": "סיכום"
+              }
+            ]
+          }
+        },
+        "missing_slots": {},
+        "steps": 1,
+        "events": [
+          {
+            "event": "tool",
+            "tool": "getTasks",
+            "attempt": 1,
+            "input": {
+              "project": "demo"
+            },
+            "observation": {
+              "ok": true,
+              "data": {
+                "tasks": [
+                  {
+                    "id": "T1",
+                    "owner": "A",
+                    "hours": 5,
+                    "due": 3,
+                    "forecast": 4,
+                    "skill": "analysis",
+                    "depends": [],
+                    "description": "ניתוח נתוני הדוגמה"
+                  },
+                  {
+                    "id": "T2",
+                    "owner": "A",
+                    "hours": 10,
+                    "due": 3,
+                    "forecast": 3,
+                    "skill": "analysis",
+                    "depends": [],
+                    "description": "בדיקת הנתונים"
+                  },
+                  {
+                    "id": "T3",
+                    "owner": "B",
+                    "hours": 4,
+                    "due": 3,
+                    "forecast": 3,
+                    "skill": "analysis",
+                    "depends": [],
+                    "description": "הכנת טבלה"
+                  },
+                  {
+                    "id": "T4",
+                    "owner": "C",
+                    "hours": 2,
+                    "due": 5,
+                    "forecast": 5,
+                    "skill": "writing",
+                    "depends": [
+                      "T1"
+                    ],
+                    "description": "סיכום"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "observe",
+      "update": {
+        "route": "interpret"
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "interpret",
+      "update": {
+        "action": "checkAvailability",
+        "attempt": 1,
+        "route": "gate",
+        "task_id": "T1",
+        "due": 3,
+        "events": [
+          {
+            "event": "task_selected",
+            "task_id": "T1"
+          }
+        ]
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "gate",
+      "update": {
+        "route": "execute_tool"
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "execute_tool",
+      "update": {
+        "observation": {
+          "ok": true,
+          "data": {
+            "members": {
+              "A": {
+                "skills": [
+                  "analysis"
+                ],
+                "hours": 10
+              },
+              "B": {
+                "skills": [
+                  "analysis"
+                ],
+                "hours": null
+              },
+              "C": {
+                "skills": [
+                  "writing"
+                ],
+                "hours": 10
+              }
+            },
+            "missing": [
+              "B"
+            ]
+          }
+        },
+        "missing_slots": {
+          "B": [
+            3
+          ]
+        },
+        "steps": 2,
+        "events": [
+          {
+            "event": "tool",
+            "tool": "checkAvailability",
+            "attempt": 1,
+            "input": {
+              "project": "demo",
+              "due": 3
+            },
+            "observation": {
+              "ok": true,
+              "data": {
+                "members": {
+                  "A": {
+                    "skills": [
+                      "analysis"
+                    ],
+                    "hours": 10
+                  },
+                  "B": {
+                    "skills": [
+                      "analysis"
+                    ],
+                    "hours": null
+                  },
+                  "C": {
+                    "skills": [
+                      "writing"
+                    ],
+                    "hours": 10
+                  }
+                },
+                "missing": [
+                  "B"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "observe",
+      "update": {
+        "action": "analyzeWorkload",
+        "attempt": 1,
+        "route": "gate"
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "gate",
+      "update": {
+        "route": "execute_tool"
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "execute_tool",
+      "update": {
+        "observation": {
+          "ok": true,
+          "data": {
+            "loads": {
+              "A": {
+                "remaining": 15,
+                "available": 10,
+                "ratio": 1.5,
+                "status": "known"
+              },
+              "B": {
+                "remaining": 4,
+                "available": null,
+                "ratio": null,
+                "status": "missing"
+              },
+              "C": {
+                "remaining": 0,
+                "available": 10,
+                "ratio": 0.0,
+                "status": "known"
+              }
+            },
+            "delayed": [
+              "T1"
+            ],
+            "at_risk": [
+              "T4"
+            ]
+          }
+        },
+        "missing_slots": {
+          "B": [
+            3
+          ]
+        },
+        "steps": 3,
+        "events": [
+          {
+            "event": "tool",
+            "tool": "analyzeWorkload",
+            "attempt": 1,
+            "input": {
+              "project": "demo",
+              "due": 3
+            },
+            "observation": {
+              "ok": true,
+              "data": {
+                "loads": {
+                  "A": {
+                    "remaining": 15,
+                    "available": 10,
+                    "ratio": 1.5,
+                    "status": "known"
+                  },
+                  "B": {
+                    "remaining": 4,
+                    "available": null,
+                    "ratio": null,
+                    "status": "missing"
+                  },
+                  "C": {
+                    "remaining": 0,
+                    "available": 10,
+                    "ratio": 0.0,
+                    "status": "known"
+                  }
+                },
+                "delayed": [
+                  "T1"
+                ],
+                "at_risk": [
+                  "T4"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "observe",
+      "update": {
+        "action": "suggestReallocation",
+        "attempt": 1,
+        "route": "gate"
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "gate",
+      "update": {
+        "route": "execute_tool"
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "execute_tool",
+      "update": {
+        "observation": {
+          "ok": true,
+          "data": {
+            "alternatives": [],
+            "best": [],
+            "excluded": {
+              "B": "missing_availability",
+              "C": "skill"
+            }
+          }
+        },
+        "missing_slots": {
+          "B": [
+            3
+          ]
+        },
+        "steps": 4,
+        "events": [
+          {
+            "event": "tool",
+            "tool": "suggestReallocation",
+            "attempt": 1,
+            "input": {
+              "project": "demo",
+              "task_id": "T1"
+            },
+            "observation": {
+              "ok": true,
+              "data": {
+                "alternatives": [],
+                "best": [],
+                "excluded": {
+                  "B": "missing_availability",
+                  "C": "skill"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "observe",
+      "update": {
+        "route": "clarify",
+        "clarification": {
+          "kind": "availability",
+          "requested": {
+            "B": [
+              3
+            ]
+          },
+          "question": "מהן שעות הזמינות של חברי הצוות?"
+        }
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "interrupt",
+      "requests": [
+        {
+          "kind": "availability",
+          "requested": {
+            "B": [
+              3
+            ]
+          },
+          "question": "מהן שעות הזמינות של חברי הצוות?"
+        }
+      ]
+    },
+    {
+      "thread_id": "independent-thread",
+      "node": "begin",
+      "update": {
+        "action": "getTasks",
+        "attempt": 1,
+        "route": "gate"
+      }
+    },
+    {
+      "thread_id": "independent-thread",
+      "node": "gate",
+      "update": {
+        "route": "execute_tool"
+      }
+    },
+    {
+      "thread_id": "independent-thread",
+      "node": "execute_tool",
+      "update": {
+        "observation": {
+          "ok": true,
+          "data": {
+            "tasks": [
+              {
+                "id": "T1",
+                "owner": "A",
+                "hours": 5,
+                "due": 3,
+                "forecast": 4,
+                "skill": "analysis",
+                "depends": [],
+                "description": "ניתוח נתוני הדוגמה"
+              },
+              {
+                "id": "T2",
+                "owner": "A",
+                "hours": 10,
+                "due": 3,
+                "forecast": 3,
+                "skill": "analysis",
+                "depends": [],
+                "description": "בדיקת הנתונים"
+              },
+              {
+                "id": "T3",
+                "owner": "B",
+                "hours": 4,
+                "due": 3,
+                "forecast": 3,
+                "skill": "analysis",
+                "depends": [],
+                "description": "הכנת טבלה"
+              },
+              {
+                "id": "T4",
+                "owner": "C",
+                "hours": 2,
+                "due": 5,
+                "forecast": 5,
+                "skill": "writing",
+                "depends": [
+                  "T1"
+                ],
+                "description": "סיכום"
+              }
+            ]
+          }
+        },
+        "missing_slots": {},
+        "steps": 1,
+        "events": [
+          {
+            "event": "tool",
+            "tool": "getTasks",
+            "attempt": 1,
+            "input": {
+              "project": "demo"
+            },
+            "observation": {
+              "ok": true,
+              "data": {
+                "tasks": [
+                  {
+                    "id": "T1",
+                    "owner": "A",
+                    "hours": 5,
+                    "due": 3,
+                    "forecast": 4,
+                    "skill": "analysis",
+                    "depends": [],
+                    "description": "ניתוח נתוני הדוגמה"
+                  },
+                  {
+                    "id": "T2",
+                    "owner": "A",
+                    "hours": 10,
+                    "due": 3,
+                    "forecast": 3,
+                    "skill": "analysis",
+                    "depends": [],
+                    "description": "בדיקת הנתונים"
+                  },
+                  {
+                    "id": "T3",
+                    "owner": "B",
+                    "hours": 4,
+                    "due": 3,
+                    "forecast": 3,
+                    "skill": "analysis",
+                    "depends": [],
+                    "description": "הכנת טבלה"
+                  },
+                  {
+                    "id": "T4",
+                    "owner": "C",
+                    "hours": 2,
+                    "due": 5,
+                    "forecast": 5,
+                    "skill": "writing",
+                    "depends": [
+                      "T1"
+                    ],
+                    "description": "סיכום"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "thread_id": "independent-thread",
+      "node": "observe",
+      "update": {
+        "route": "interpret"
+      }
+    },
+    {
+      "thread_id": "independent-thread",
+      "node": "interpret",
+      "update": {
+        "status": "on_time",
+        "result": {
+          "task_id": "T2"
+        },
+        "route": "finish",
+        "task_id": "T2"
+      }
+    },
+    {
+      "thread_id": "independent-thread",
+      "node": "finish",
+      "update": {
+        "approval": null,
+        "events": [
+          {
+            "event": "finished",
+            "status": "on_time"
+          }
+        ]
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "clarify",
+      "update": {
+        "action": "checkAvailability",
+        "attempt": 1,
+        "route": "gate",
+        "availability": {
+          "B": {
+            "3": 10
+          }
+        },
+        "events": [
+          {
+            "event": "clarified_availability",
+            "values": {
+              "B": {
+                "3": 10
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "gate",
+      "update": {
+        "route": "execute_tool"
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "execute_tool",
+      "update": {
+        "observation": {
+          "ok": true,
+          "data": {
+            "members": {
+              "A": {
+                "skills": [
+                  "analysis"
+                ],
+                "hours": 10
+              },
+              "B": {
+                "skills": [
+                  "analysis"
+                ],
+                "hours": 10
+              },
+              "C": {
+                "skills": [
+                  "writing"
+                ],
+                "hours": 10
+              }
+            },
+            "missing": []
+          }
+        },
+        "missing_slots": {},
+        "steps": 5,
+        "events": [
+          {
+            "event": "tool",
+            "tool": "checkAvailability",
+            "attempt": 1,
+            "input": {
+              "project": "demo",
+              "due": 3
+            },
+            "observation": {
+              "ok": true,
+              "data": {
+                "members": {
+                  "A": {
+                    "skills": [
+                      "analysis"
+                    ],
+                    "hours": 10
+                  },
+                  "B": {
+                    "skills": [
+                      "analysis"
+                    ],
+                    "hours": 10
+                  },
+                  "C": {
+                    "skills": [
+                      "writing"
+                    ],
+                    "hours": 10
+                  }
+                },
+                "missing": []
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "observe",
+      "update": {
+        "action": "analyzeWorkload",
+        "attempt": 1,
+        "route": "gate"
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "gate",
+      "update": {
+        "route": "execute_tool"
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "execute_tool",
+      "update": {
+        "observation": {
+          "ok": true,
+          "data": {
+            "loads": {
+              "A": {
+                "remaining": 15,
+                "available": 10,
+                "ratio": 1.5,
+                "status": "known"
+              },
+              "B": {
+                "remaining": 4,
+                "available": 10,
+                "ratio": 0.4,
+                "status": "known"
+              },
+              "C": {
+                "remaining": 0,
+                "available": 10,
+                "ratio": 0.0,
+                "status": "known"
+              }
+            },
+            "delayed": [
+              "T1"
+            ],
+            "at_risk": [
+              "T4"
+            ]
+          }
+        },
+        "missing_slots": {},
+        "steps": 6,
+        "events": [
+          {
+            "event": "tool",
+            "tool": "analyzeWorkload",
+            "attempt": 1,
+            "input": {
+              "project": "demo",
+              "due": 3
+            },
+            "observation": {
+              "ok": true,
+              "data": {
+                "loads": {
+                  "A": {
+                    "remaining": 15,
+                    "available": 10,
+                    "ratio": 1.5,
+                    "status": "known"
+                  },
+                  "B": {
+                    "remaining": 4,
+                    "available": 10,
+                    "ratio": 0.4,
+                    "status": "known"
+                  },
+                  "C": {
+                    "remaining": 0,
+                    "available": 10,
+                    "ratio": 0.0,
+                    "status": "known"
+                  }
+                },
+                "delayed": [
+                  "T1"
+                ],
+                "at_risk": [
+                  "T4"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "observe",
+      "update": {
+        "action": "suggestReallocation",
+        "attempt": 1,
+        "route": "gate"
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "gate",
+      "update": {
+        "route": "execute_tool"
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "execute_tool",
+      "update": {
+        "observation": {
+          "ok": true,
+          "data": {
+            "alternatives": [
+              {
+                "proposal_id": "e7dabd9b4a5c4700a4bdd29421b5ff4c",
+                "project": "demo",
+                "task_id": "T1",
+                "from": "A",
+                "to": "B",
+                "revision": 0,
+                "before_max": 1.5,
+                "after_max": 1.0
+              }
+            ],
+            "best": [
+              {
+                "proposal_id": "e7dabd9b4a5c4700a4bdd29421b5ff4c",
+                "project": "demo",
+                "task_id": "T1",
+                "from": "A",
+                "to": "B",
+                "revision": 0,
+                "before_max": 1.5,
+                "after_max": 1.0
+              }
+            ],
+            "excluded": {
+              "C": "skill"
+            }
+          }
+        },
+        "missing_slots": {},
+        "steps": 7,
+        "events": [
+          {
+            "event": "tool",
+            "tool": "suggestReallocation",
+            "attempt": 1,
+            "input": {
+              "project": "demo",
+              "task_id": "T1"
+            },
+            "observation": {
+              "ok": true,
+              "data": {
+                "alternatives": [
+                  {
+                    "proposal_id": "e7dabd9b4a5c4700a4bdd29421b5ff4c",
+                    "project": "demo",
+                    "task_id": "T1",
+                    "from": "A",
+                    "to": "B",
+                    "revision": 0,
+                    "before_max": 1.5,
+                    "after_max": 1.0
+                  }
+                ],
+                "best": [
+                  {
+                    "proposal_id": "e7dabd9b4a5c4700a4bdd29421b5ff4c",
+                    "project": "demo",
+                    "task_id": "T1",
+                    "from": "A",
+                    "to": "B",
+                    "revision": 0,
+                    "before_max": 1.5,
+                    "after_max": 1.0
+                  }
+                ],
+                "excluded": {
+                  "C": "skill"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "observe",
+      "update": {
+        "proposal": {
+          "proposal_id": "e7dabd9b4a5c4700a4bdd29421b5ff4c",
+          "project": "demo",
+          "task_id": "T1",
+          "from": "A",
+          "to": "B",
+          "revision": 0,
+          "before_max": 1.5,
+          "after_max": 1.0
+        },
+        "route": "explain"
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "explain",
+      "update": {
+        "reason": "העברת T1 מ־A ל־B. עומס מרבי לפני: 1.5; אחרי: 1.0. נדרש אישור מנהל/ת."
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "interrupt",
+      "requests": [
+        {
+          "kind": "approval",
+          "proposal": {
+            "proposal_id": "e7dabd9b4a5c4700a4bdd29421b5ff4c",
+            "project": "demo",
+            "task_id": "T1",
+            "from": "A",
+            "to": "B",
+            "revision": 0,
+            "before_max": 1.5,
+            "after_max": 1.0
+          },
+          "reason": "העברת T1 מ־A ל־B. עומס מרבי לפני: 1.5; אחרי: 1.0. נדרש אישור מנהל/ת."
+        }
+      ]
+    },
+    {
+      "thread_id": "missing",
+      "node": "approve",
+      "update": {
+        "action": "saveApprovedPlan",
+        "attempt": 1,
+        "route": "gate",
+        "approval": "e7dabd9b4a5c4700a4bdd29421b5ff4c",
+        "events": [
+          {
+            "event": "approval_received",
+            "proposal_id": "e7dabd9b4a5c4700a4bdd29421b5ff4c"
+          }
+        ]
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "gate",
+      "update": {
+        "route": "execute_tool"
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "execute_tool",
+      "update": {
+        "observation": {
+          "ok": true,
+          "data": {
+            "task_id": "T1",
+            "owner": "B",
+            "revision": 1
+          }
+        },
+        "missing_slots": {},
+        "steps": 8,
+        "events": [
+          {
+            "event": "tool",
+            "tool": "saveApprovedPlan",
+            "attempt": 1,
+            "input": {
+              "project": "demo",
+              "proposal_id": "e7dabd9b4a5c4700a4bdd29421b5ff4c"
+            },
+            "observation": {
+              "ok": true,
+              "data": {
+                "task_id": "T1",
+                "owner": "B",
+                "revision": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "observe",
+      "update": {
+        "status": "saved",
+        "result": {
+          "task_id": "T1",
+          "owner": "B",
+          "revision": 1
+        },
+        "route": "finish"
+      }
+    },
+    {
+      "thread_id": "missing",
+      "node": "finish",
+      "update": {
+        "approval": null,
+        "events": [
+          {
+            "event": "finished",
+            "status": "saved"
+          }
+        ]
+      }
+    }
+  ],
+  "isolation": {
+    "paused_thread": "missing",
+    "paused_next": [
+      "clarify"
+    ],
+    "other_thread": "independent-thread",
+    "other_status": "on_time",
+    "other_task": "T2"
+  },
+  "status": "saved",
+  "steps": 8,
+  "result": {
+    "task_id": "T1",
+    "owner": "B",
+    "revision": 1
+  }
+}
