@@ -14,10 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = "משימה T1 צפויה להתעכב"
 
 
+# מזהה שיחה: מגדיר thread_id ותקרת רקורסיה להרצת הגרף.
 def config(thread_id):
     return {"configurable": {"thread_id": thread_id}, "recursion_limit": 64}
 
 
+# נתוני הדגמה: יוצר עותק של הפרויקט ומסיר זמינות ל־B בתרחיש המידע החסר.
 def fixture(path, missing=False):
     data = json.loads((ROOT / "data/project.json").read_text())
     if missing:
@@ -25,6 +27,7 @@ def fixture(path, missing=False):
     path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
 
+# עקבות הרצה: אוסף עדכוני צמתים ובקשות קלט לפי מזהה השיחה.
 def stream(graph, value, settings):
     records = []
     thread_id = settings["configurable"]["thread_id"]
@@ -37,6 +40,7 @@ def stream(graph, value, settings):
     return records
 
 
+# הרצת תרחיש: מפעיל את הגרף, מזין תשובות מוכנות ומחזיר תוצאה ועקבות.
 def run_scenario(name, path, model):
     fixture(path, missing=name == "missing")
     tools = GraphTools(path, failures={"checkAvailability": 1} if name == "temporary_failure" else None)
@@ -67,6 +71,7 @@ def run_scenario(name, path, model):
             "steps": final["steps"], "result": final["result"]}
 
 
+# הרצת כל המסלולים: מדגים הצלחה, מידע חסר, כשל זמני ומיצוי תקציב.
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--write-traces", action="store_true")

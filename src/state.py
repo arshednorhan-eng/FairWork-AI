@@ -12,6 +12,7 @@ class Conversation:
     trace: list = field(default_factory=list)
     calls: int = 0
 
+    # הקשר למודל: מחזיר הקשר מצומצם או היסטוריית שיחה מלאה.
     def context(self, compact):
         if compact:
             return {"project": self.project, "facts": self.facts}
@@ -19,9 +20,11 @@ class Conversation:
 
 
 class Sessions:
+    # אתחול שיחות: יוצר מאגר למצבי שיחה.
     def __init__(self):
         self.items = {}
 
+    # פתיחת שיחה: טוענת או יוצרת מצב לפי מזהה ובודקת התאמת שחקן ופרויקט.
     def open(self, identifier, actor, project):
         if identifier not in self.items:
             self.items[identifier] = Conversation(actor, project)

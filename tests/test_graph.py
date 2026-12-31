@@ -6,6 +6,7 @@ from src.graph import GraphTools, build_graph, start_state
 from src.graph_demo import REPORT, config, fixture, run_scenario
 
 
+# מסלול הצלחה: בודק עצירה לאישור תקף ושמירה אחרי החידוש.
 def test_success_waits_for_exact_approval_and_saves(tmp_path):
     path = tmp_path / "project.json"
     fixture(path)
@@ -26,6 +27,7 @@ def test_success_waits_for_exact_approval_and_saves(tmp_path):
         "getTasks", "checkAvailability", "analyzeWorkload", "suggestReallocation", "saveApprovedPlan"]
 
 
+# מסלול מידע חסר: בודק עצירה, השלמה וחידוש באותה שיחה.
 def test_missing_information_resumes_in_same_thread(tmp_path):
     path = tmp_path / "project.json"
     result = run_scenario("missing", path, None)
@@ -39,6 +41,7 @@ def test_missing_information_resumes_in_same_thread(tmp_path):
     assert {event["thread_id"] for event in interrupts} == {"missing"}
 
 
+# מסלול כשל זמני: בודק ניסיון חוזר אחד והמשך מוצלח.
 def test_transient_failure_retries_once(tmp_path):
     result = run_scenario("temporary_failure", tmp_path / "project.json", None)
     calls = [entry["update"]["events"][0] for entry in result["trace"]
@@ -48,6 +51,7 @@ def test_transient_failure_retries_once(tmp_path):
     assert result["status"] == "saved"
 
 
+# מסלול תקציב: בודק עצירה לפני הפעלת הכלי הבא.
 def test_step_budget_stops_before_next_tool(tmp_path):
     path = tmp_path / "project.json"
     result = run_scenario("budget", path, None)
@@ -57,6 +61,7 @@ def test_step_budget_stops_before_next_tool(tmp_path):
     assert GraphTools(path).read()["revision"] == 0
 
 
+# כשל שמירה: בודק שבתי הקובץ המקורי נשמרים.
 def test_failed_save_preserves_original_bytes(tmp_path):
     path = tmp_path / "project.json"
     fixture(path)
@@ -73,6 +78,7 @@ def test_failed_save_preserves_original_bytes(tmp_path):
     assert attempts == [1, 2]
 
 
+# אישור שגוי: בודק שהצעה אחרת אינה נשמרת.
 def test_wrong_approval_does_not_save(tmp_path):
     path = tmp_path / "project.json"
     fixture(path)

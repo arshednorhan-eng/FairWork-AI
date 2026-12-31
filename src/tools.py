@@ -10,15 +10,18 @@ from uuid import uuid4
 STRING = {"type": "string", "minLength": 1}
 
 
+# סכמה לאובייקט: מגדירה שדות מותרים ושדות חובה.
 def schema(**fields):
     return {"type": "object", "properties": fields, "required": list(fields),
             "additionalProperties": False}
 
 
+# סכמה לרשימה: מגדירה איזה סוג ערך מותר בכל פריט.
 def array(items):
     return {"type": "array", "items": items}
 
 
+# סכמה למיפוי: מגדירה את סוג הערכים במילון.
 def mapping(values):
     return {"type": "object", "additionalProperties": values}
 
@@ -36,6 +39,7 @@ PROPOSAL = schema(proposal_id=STRING, project=STRING, task_id=STRING,
                   **{"from": STRING, "to": STRING})
 
 
+# חוזה כלי: מתאר את הקלט ואת פלט ההצלחה או השגיאה.
 def contract(description, inputs, data):
     return {"description": description, "input_schema": inputs, "output_schema": {
         "oneOf": [
@@ -65,12 +69,14 @@ CONTRACTS = {
 
 
 class ToolError(Exception):
+    # שגיאת כלי: שומרת קוד, הודעה וסימון אם אפשר לנסות שוב.
     def __init__(self, code, message, retryable=False):
         super().__init__(message)
         self.code = code
         self.retryable = retryable
 
 
+# אימות קלט: בודק ששמות השדות והערכים מתאימים לסכמה.
 def validate(spec, args):
     if not isinstance(args, dict) or set(args) != set(spec["required"]):
         raise ToolError("invalid_input", "Incorrect argument names")
@@ -83,6 +89,7 @@ def validate(spec, args):
         raise ToolError("invalid_input", f"Invalid {key}")
 
 
+# שעות עבודה: סוכם משימות עד היעד ויכול לדמות העברה למועמד.
 def workload(project, due, task_id=None, destination=None):
     hours = dict.fromkeys(project["members"], 0)
     for task in project["tasks"]:
@@ -92,6 +99,7 @@ def workload(project, due, task_id=None, destination=None):
     return hours
 
 
+# עומס מרבי: מחשב את יחס העומס הגבוה ביותר ומתחשב בזמינות חסרה או אפסית.
 def max_load(hours, availability):
     ratios = []
     for member, remaining in hours.items():
@@ -103,15 +111,18 @@ def max_load(hours, availability):
 
 
 class Tools:
+    # אתחול כלים: שומר את נתיב הפרויקט, הכשלים המדומים ומגבלת הזמן.
     def __init__(self, path, failures=None, timeout=2):
         self.path = Path(path)
         self.failures = {} if failures is None else failures
         self.timeout = timeout
         self.lock = RLock()
 
+    # קריאת נתונים: טוען את תוכן קובץ הפרויקט.
     def read(self):
         return json.loads(self.path.read_text(encoding="utf-8"))
 
+    # אימות משימות: בודק מזהים, אחראים, שעות, מועדים ותלויות.
     @staticmethod
     def validate_tasks(project):
         tasks = project["tasks"]
@@ -130,6 +141,7 @@ class Tools:
             if not valid:
                 raise ToolError("invalid_data", "Task owner, hours, dates or dependencies are invalid")
 
+    # שמירה בטוחה: כותב לקובץ זמני ורק אז מחליף את קובץ הפרויקט.
     def write(self, project, deadline):
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=self.path.parent,
                                          delete=False) as output:
@@ -144,11 +156,13 @@ class Tools:
         finally:
             temporary.unlink(missing_ok=True)
 
+    # מגבלת זמן: עוצר את פעולת הכלי אם המועד המרבי עבר.
     @staticmethod
     def check_time(deadline):
         if time.monotonic() >= deadline:
             raise ToolError("timeout", "Operation timed out", True)
 
+    # הפעלת כלי: מאמת קלט והרשאות, קורא לכלי ומחזיר תוצאה מובנית.
     def dispatch(self, name, args, state):
         deadline = time.monotonic() + self.timeout
         try:
@@ -184,6 +198,7 @@ class Tools:
             code, message, retry = "temporary_io", "Local storage error", True
         return {"ok": False, "error": {"code": code, "message": message, "retryable": retry}}
 
+    # ניסיון חוזר באבן דרך 1: מריץ כלי מחדש בכשל זמני בכפוף לתקציב.
     def call(self, name, args, state):
         for attempt in (1, 2):
             if state.calls >= 10:
@@ -197,9 +212,11 @@ class Tools:
                 break
         return response
 
+    # טעינת משימות: מחזיר את המשימות בפרויקט.
     def getTasks(self, project, args, state):
         return {"tasks": project["tasks"]}
 
+    # בדיקת זמינות: מחזיר מיומנויות ושעות זמינות עד יום היעד.
     def checkAvailability(self, project, args, state):
         due = str(args["due"])
         members = {key: {"skills": person["skills"],
@@ -211,6 +228,7 @@ class Tools:
                 raise ToolError("invalid_data", "Availability must be a nonnegative integer")
         return {"members": members, "missing": [key for key in members if members[key]["hours"] is None]}
 
+    # ניתוח עומס: מחשב יחסי עומס ומזהה עיכובים ותלויות בסיכון.
     def analyzeWorkload(self, project, args, state):
         due = args["due"]
         members = self.checkAvailability(project, args, state)["members"]
@@ -226,6 +244,7 @@ class Tools:
         at_risk = self.dependents(project, delayed)
         return {"loads": loads, "delayed": delayed, "at_risk": sorted(at_risk)}
 
+    # תלויות: מוצא משימות המושפעות ישירות או בעקיפין ממשימות נתונות.
     @staticmethod
     def dependents(project, task_ids):
         affected = set()
@@ -237,6 +256,7 @@ class Tools:
             affected.update(pending)
         return affected
 
+    # הצעת העברה: מסנן מועמדים לפי מיומנות, זמינות ותלויות ומדרג חלופות.
     def suggestReallocation(self, project, args, state):
         task = next((item for item in project["tasks"] if item["id"] == args["task_id"]), None)
         if task is None:
@@ -290,6 +310,7 @@ class Tools:
         best = [proposal for (after, _), proposal in zip(scores, alternatives) if after == scores[0][0]]
         return {"alternatives": alternatives, "best": best, "excluded": excluded}
 
+    # אישור מנהל: בודק תפקיד, מזהה הצעה וגרסת פרויקט לפני שמירה.
     def check_approval(self, project, proposal_id, state):
         if project["members"][state.actor]["role"] != "manager":
             raise ToolError("forbidden", "Only a manager can approve")
@@ -300,6 +321,7 @@ class Tools:
             raise ToolError("stale_proposal", "Project changed after proposal creation")
         return proposal
 
+    # שמירת העברה: מעדכן את האחראי, מעלה את מספר הגרסה וכותב לקובץ.
     def save(self, project, proposal_id, state, deadline):
         proposal = self.check_approval(project, proposal_id, state)
         task = next(item for item in project["tasks"] if item["id"] == proposal["task_id"])

@@ -37,6 +37,7 @@ class FairWorkState(TypedDict, total=False):
 class GraphTools(Tools):
     """Overlay clarified availability for the current thread's read calls."""
 
+    # מידע חסר: משלים זמינות שהתקבלה בשיחה ומרכז את מועדי הזמינות שעדיין חסרים.
     def checkAvailability(self, project, args, state):
         response = super().checkAvailability(project, args, state)
         for member, details in response["members"].items():
@@ -50,6 +51,7 @@ class GraphTools(Tools):
         return response
 
 
+# אתחול מצב: שומר את הדיווח, בודק את התקציב ומאפס את מונה הקריאות.
 def start_state(report, *, actor="A", project="demo", budget=10):
     if type(budget) is not int or not 0 <= budget <= 10:
         raise ValueError("budget must be an integer between 0 and 10")
@@ -58,18 +60,23 @@ def start_state(report, *, actor="A", project="demo", budget=10):
             "approval": None, "status": "running", "events": []}
 
 
+# בניית הגרף: מחבר את הצמתים והקשתות ומגדיר שמירת מצב לפי שיחה.
 def build_graph(tools, model=None, checkpointer=None):
     model = model or MockModel()
 
+    # סיום: רושם את תוצאת הריצה ומנתב לצומת הסיום.
     def stop(status, **details):
         return {"status": status, "result": details, "route": "finish"}
 
+    # תכנון כלי: מגדיר את הקריאה הבאה ומפנה לבדיקת התקציב.
     def plan(action, **fields):
         return {"action": action, "attempt": 1, "route": "gate", **fields}
 
+    # התחלה: בוחר בטעינת המשימות כפעולה הראשונה.
     def begin(state):
         return plan("getTasks")
 
+    # פענוח דיווח: מעביר למודל את הטקסט ואת רשימת המשימות ומקבל מזהה משימה.
     def interpret(state):
         tasks = state["observation"]["data"]["tasks"]
         context = {"project": state["project"], "tasks": [
@@ -80,6 +87,7 @@ def build_graph(tools, model=None, checkpointer=None):
             return stop("model_error")
         return select_task(state, task_id)
 
+    # בחירת משימה: בודק שהמשימה קיימת ושיום הסיום הצפוי מאוחר מהיעד.
     def select_task(state, task_id):
         tasks = state["observation"]["data"]["tasks"]
         task = next((item for item in tasks if item["id"] == task_id), None)
@@ -92,11 +100,13 @@ def build_graph(tools, model=None, checkpointer=None):
         return plan("checkAvailability", task_id=task_id, due=task["due"],
                     events=[{"event": "task_selected", "task_id": task_id}])
 
+    # תקציב צעדים: עוצר אם נוצלו כל הקריאות או מעביר להפעלת הכלי.
     def gate(state):
         if state["steps"] >= state["budget"]:
             return stop("step_limit", steps=state["steps"], next_tool=state["action"])
         return {"route": "execute_tool"}
 
+    # הפעלת כלי: מכין את הקלט, קורא לכלי, סופר את הקריאה ושומר את התוצאה.
     def execute_tool(state):
         name = state["action"]
         args = {"project": state["project"]}
@@ -118,6 +128,7 @@ def build_graph(tools, model=None, checkpointer=None):
                 "events": [{"event": "tool", "tool": name, "attempt": state["attempt"],
                             "input": args, "observation": response}]}
 
+    # ניתוב לפי תוצאה: בוחר את הכלי הבא, הבהרה, ניסיון חוזר או סיום.
     def observe(state):
         reply = state["observation"]
         action = state["action"]
@@ -147,6 +158,7 @@ def build_graph(tools, model=None, checkpointer=None):
             return stop("no_alternative", excluded=data["excluded"])
         return {"proposal": data["best"][0], "route": "explain"}
 
+    # עצירה להבהרה: מקבל את הנתון החסר, מאמת אותו וממשיך באותה שיחה.
     def clarify(state):
         request = state["clarification"]
         value = interrupt(request)
@@ -166,6 +178,7 @@ def build_graph(tools, model=None, checkpointer=None):
         return plan("checkAvailability", availability=available,
                     events=[{"event": "clarified_availability", "values": value}])
 
+    # נימוק להצעה: מבקש מהמודל הסבר ועובר לנימוק מדומה במקרה של תקלה.
     def explain(state):
         try:
             reason = model.explain(state["proposal"])
@@ -173,6 +186,7 @@ def build_graph(tools, model=None, checkpointer=None):
             reason = MockModel().explain(state["proposal"])
         return {"reason": reason}
 
+    # אישור מנהל: עוצר לקבלת החלטה על ההצעה ומנתב לשמירה אם האישור מתאים.
     def approve(state):
         identifier = state["proposal"]["proposal_id"]
         decision = interrupt({"kind": "approval", "proposal": state["proposal"],
@@ -186,6 +200,7 @@ def build_graph(tools, model=None, checkpointer=None):
         return plan("saveApprovedPlan", approval=identifier,
                     events=[{"event": "approval_received", "proposal_id": identifier}])
 
+    # סיום הגרף: מנקה את האישור ומוסיף ליומן אירוע סיום.
     def finish(state):
         return {"approval": None, "events": [{"event": "finished", "status": state["status"]}]}
 

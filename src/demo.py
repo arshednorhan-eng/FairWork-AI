@@ -12,10 +12,12 @@ from src.tools import Tools
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# שמירת עקבות: כותב את הנתונים לקובץ JSON.
 def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+# הדגמת אבן דרך 1: מריצה את הסוכן הקודם ומציגה את תוצאותיו.
 def demo(write_traces):
     mock = MockModel()
     model = GeminiModel() if os.getenv("GEMINI_API_KEY") else mock
